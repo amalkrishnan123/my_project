@@ -1,0 +1,15 @@
+{% extends "blank_layout.html" %}
+{% block content %}
+<h1>Login page</h1>
+<form method='post' enctype='multipart/form-data'>
+    {% csrf_token %}
+  <p><label>username:</label><input type='text' name='username' /></p>
+  <p><label>password:</label><input type='password' name='password' /></p>
+
+ <button type='submit'>Login</button>
+</form> 
+<h1 style='background-color:yellow;'>
+    {% if error_message %}
+    <p>the error happend as {{error_message}}
+    {% endif %}
+{% endblock content %}

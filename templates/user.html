@@ -1,0 +1,18 @@
+{% extends "blank_layout.html" %}
+{% block content %}
+<h1>create user</h1>
+<form method='post' enctype='multipart/form-data'>
+    {% csrf_token %}
+  <p><label>username:</label><input type='text' name='username' /></p>
+  <p><label>password:</label><input type='password' name='password' /></p>
+
+ <button type='submit'>Sign Up</button>
+</form> 
+<h1 style='background-color:yellow;'>
+    {% if error_message %}
+    <p>the error happend as {{error_message}}
+    {% endif %}
+{% if user%}
+<h2>user is created with user name{{user.username}}</h2>
+{%  endif %}
+{% endblock content %}

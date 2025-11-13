@@ -1,0 +1,16 @@
+ {% extends "blank_layout.html" %}
+ {% block content %} 
+<p><b>create<b></p>
+    <form method='post' enctype='multipart/form-data'>
+        {% csrf_token %}
+        {{frm.as_p}}
+        {% comment %} Title:<input type='text' name='title'/>
+        year:<input type='text' name='year'/>
+        summary:<input type='text' name='summary'/> {% endcomment %}
+        <button type='submit'>Submit</button>
+    </form>
+
+{% endblock content %}
+
+
+       
